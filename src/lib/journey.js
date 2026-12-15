@@ -9,8 +9,8 @@ export const PRACTICE_RULES = [
   [/decomp|ambigu|domain model|framing|structuring|ontology/, { href: '#/labs/cases', label: 'Study a decomp case', icon: 'layers' }],
   [/diplomac|client|stakeholder|executive|storytelling|leadership|behavioral|board/, { href: '#/labs/simulator', label: 'Run a field simulation', icon: 'activity' }],
   [/linux|network|diagnos|air-gap|zero-trust|vpc|identity|security|infrastructure/, { href: qHref('Linux & Systems Diagnostics'), label: 'Drill systems triage questions', icon: 'terminal' }],
-  [/\bai\b|llm|rag|agent|generative/, { href: qHref('Enterprise AI & LLMs'), label: 'Practice applied AI questions', icon: 'zap' }],
-  [/spark|lakehouse|distributed|streaming|data engine|pipeline/, { href: qHref('Distributed Systems & Lakehouse'), label: 'Practice data systems questions', icon: 'database' }],
+  [/\bai\b|\bllms?\b|\brag\b|agent|generative/, { href: qHref('Enterprise AI & LLMs'), label: 'Practice applied AI questions', icon: 'zap' }],
+  [/\bsql\b|wrangling|spark|lakehouse|distributed|streaming|data engine|pipeline/, { href: qHref('Distributed Systems & Lakehouse'), label: 'Practice data systems questions', icon: 'database' }],
   [/coding|algo|full-stack|velocity|mvp|prototyp|fast shipping/, { href: qHref('Live Coding / Algo Patterns'), label: 'Practice coding patterns', icon: 'code' }],
   [/interview|mock|gauntlet|company|evaluation|polish/, { href: '#/playbooks', label: 'Open company playbooks', icon: 'building' }]
 ];
@@ -31,7 +31,7 @@ export function practiceFor(week) {
 export const TOPIC_RULES = [
   [/decomp|ambigu|domain|ontology|framing|structuring|field-to-product|next deployment|platform and organizational/, 'decomp'],
   [/diplomac|client|stakeholder|executive|leadership|storytelling|behavioral|board|communication|mindset|outcome|role understanding|customer's problem/, 'diplomacy'],
-  [/\bai\b|llm|rag|agent|generative/, 'ai'],
+  [/\bai\b|\bllms?\b|\brag\b|agent|generative/, 'ai'],
   [/\bsql\b|spark|lakehouse|streaming|pipeline|ingestion|wrangling|data engine|warehouse|kafka|\betl\b/, 'data'],
   [/security|enterprise identity|identity provider|zero-trust|vpc|compliance|governance|rbac|sovereign|\bsso\b|saml|oauth/, 'security'],
   [/linux|network|infra|diagnos|air-gap|kubernetes|cloud|deploy/, 'infra'],

@@ -37,6 +37,8 @@ describe('rankTopics', () => {
   test('word-boundary rules do not match inside other words', () => {
     assert.deepEqual(rankTopics('maintain the email thread'), []); // "ai" inside words
     assert.deepEqual(rankTopics('a ssot design'), []); // not "sso"
+    assert.deepEqual(rankTopics('leverage the storage layer'), []); // not "rag"
+    assert.deepEqual(rankTopics('a shell script'), []); // not "llm"
   });
 
   test('every rule maps to a known library topic', () => {
@@ -66,6 +68,26 @@ describe('practiceFor', () => {
   test('links to the right question category', () => {
     const [link] = practiceFor(week('LLM agents'));
     assert.equal(link.href, '#/labs/questions?c=Enterprise%20AI%20%26%20LLMs');
+  });
+  test('does not suggest AI practice for leverage or storage', () => {
+    const out = practiceFor(week('Platform leverage and storage'));
+    assert.ok(out.every((l) => l.href !== '#/labs/questions?c=Enterprise%20AI%20%26%20LLMs'));
+  });
+  test('Staff station 01 does not suggest AI practice because of "leverage"', () => {
+    const station = experienceLevels.staff.weeks[0];
+    const out = practiceFor(station);
+    assert.ok(
+      out.every((l) => l.href !== '#/labs/questions?c=Enterprise%20AI%20%26%20LLMs'),
+      `unexpected AI practice for ${station.title}: ${out.map((l) => l.label).join(', ')}`
+    );
+  });
+  test('Associate station 02 suggests data practice for SQL and wrangling', () => {
+    const station = experienceLevels.entry.weeks[1];
+    const out = practiceFor(station);
+    assert.ok(
+      out.some((l) => l.href === '#/labs/questions?c=Distributed%20Systems%20%26%20Lakehouse'),
+      `missing data practice for ${station.title}: ${out.map((l) => l.label).join(', ')}`
+    );
   });
 });
 
