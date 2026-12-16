@@ -50,6 +50,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Fixed
 
+- **Journey links for Staff station 01**: field-to-product wording now maps to the product-sense practice bank, and "loop" no longer switches the station's second topic from AI to interview.
 - **Air-gap guide**: the k3s install used a flag that doesn't exist, and the cosign steps lost signatures in transfer. Both now follow the documented offline flow. HIPAA and FedRAMP summaries no longer overstate the requirements.
 - **Stylelint 18**: removed a rule that no longer exists from the config.
 - **Header brand link and XP pill** now have accessible names that match their visible text (WCAG 2.5.3, flagged by axe-core 4.14).

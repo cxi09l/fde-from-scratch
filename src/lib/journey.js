@@ -12,6 +12,7 @@ export const PRACTICE_RULES = [
   [/\bai\b|\bllms?\b|\brag\b|agent|generative/, { href: qHref('Enterprise AI & LLMs'), label: 'Practice applied AI questions', icon: 'zap' }],
   [/\bsql\b|wrangling|spark|lakehouse|distributed|streaming|data engine|pipeline/, { href: qHref('Distributed Systems & Lakehouse'), label: 'Practice data systems questions', icon: 'database' }],
   [/coding|algo|full-stack|velocity|mvp|prototyp|fast shipping/, { href: qHref('Live Coding / Algo Patterns'), label: 'Practice coding patterns', icon: 'code' }],
+  [/field-to-product|next deployment/, { href: qHref('Product Sense & Scoping'), label: 'Practice product sense questions', icon: 'target' }],
   [/interview|mock|gauntlet|company|evaluation|polish/, { href: '#/playbooks', label: 'Open company playbooks', icon: 'building' }]
 ];
 
@@ -36,7 +37,7 @@ export const TOPIC_RULES = [
   [/security|enterprise identity|identity provider|zero-trust|vpc|compliance|governance|rbac|sovereign|\bsso\b|saml|oauth/, 'security'],
   [/linux|network|infra|diagnos|air-gap|kubernetes|cloud|deploy/, 'infra'],
   [/full-stack|mvp|prototyp|velocity|fast shipping|coding|algo/, 'velocity'],
-  [/interview|mock|gauntlet|\bloop\b/, 'interview']
+  [/interview|mock|gauntlet/, 'interview']
 ];
 
 export const LEVEL_PREF = { entry: ['Start', 'Core', 'Deep'], transitioner: ['Start', 'Core', 'Deep'], mid: ['Core', 'Start', 'Deep'], senior: ['Core', 'Deep', 'Start'], staff: ['Deep', 'Core', 'Start'] };

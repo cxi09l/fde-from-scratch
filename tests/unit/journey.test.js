@@ -76,6 +76,7 @@ describe('practiceFor', () => {
   test('Staff station 01 does not suggest AI practice because of "leverage"', () => {
     const station = experienceLevels.staff.weeks[0];
     const out = practiceFor(station);
+    assert.notDeepEqual(out, [FALLBACK_PRACTICE]);
     assert.ok(
       out.every((l) => l.href !== '#/labs/questions?c=Enterprise%20AI%20%26%20LLMs'),
       `unexpected AI practice for ${station.title}: ${out.map((l) => l.label).join(', ')}`
